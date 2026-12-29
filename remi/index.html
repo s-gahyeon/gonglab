@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remi — small talk with AI friends</title>
+<meta name="description" content="Remi is a chat app where every friend is an AI character that remembers what you tell them. For adults 18 and over. By gonglab.">
+<link rel="canonical" href="https://gonglab.app/remi/">
+<link rel="icon" href="/remi/assets/favicon.png">
+<link rel="preload" href="/remi/assets/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Tokens, type and ring marks taken from gonglab.app. The site has one (light) theme. */
+@font-face{font-family:'Source Serif 4';font-weight:400 600;font-display:swap;src:url(/remi/assets/source-serif-4.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif KR';font-weight:700;font-display:swap;src:url(/remi/assets/noto-serif-kr-kong.woff2) format('woff2');unicode-range:U+7A7A}
+@font-face{font-family:'Noto Serif KR';font-weight:700;font-display:swap;src:url(/remi/assets/noto-serif-kr-gong.woff2) format('woff2');unicode-range:U+ACF5}
+:root{color-scheme:light;--bg:#f3f2f2;--surface:#eae9e9;--text:#201e1d;--body:#444141;--muted:#605d5d;--line:color-mix(in srgb,#201e1d 16%,transparent);--accent:#006786;--gutter:clamp(20px,5vw,72px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'Source Serif 4',system-ui,serif}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:0}
+p{margin:0 0 15px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--gutter)}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-top:15px;padding-bottom:15px}
+header nav a{color:var(--text);text-decoration:none;font-size:15px}
+.home{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:600;font-size:18px!important;letter-spacing:-.01em}
+.ring{position:relative;display:inline-block;flex:none;width:22px;height:22px;border:1.5px solid;border-radius:50%}
+.ring::after{content:"";position:absolute;inset:4px;border:1.5px solid;border-radius:50%}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:center;padding-top:clamp(40px,8vw,120px);padding-bottom:clamp(48px,8vw,112px)}
+h1{font-size:clamp(40px,6vw,72px)}
+.lead{margin:28px 0 0;max-width:34ch;font-size:clamp(18px,1.6vw,21px);color:var(--body)}
+.tags{display:flex;flex-wrap:wrap;gap:8px clamp(24px,4vw,56px);margin:40px 0 0;padding:0;list-style:none;font-size:clamp(16px,1.4vw,20px)}
+.mark{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:1;display:grid;place-items:center}
+.disc{position:absolute;inset:0;border-radius:50%;box-shadow:inset 1px 1px 0 rgba(255,255,255,.95),inset -1px -1px 0 rgba(32,30,29,.09),1px 1px 0 rgba(255,255,255,.95),-1px -1px 0 rgba(32,30,29,.09)}
+.disc.in{inset:14%}
+.mark img{position:relative;width:46%;height:auto;border-radius:22%}
+section.part{display:flex;flex-wrap:wrap;gap:20px clamp(24px,5vw,72px);padding-top:56px;padding-bottom:56px;border-top:1px solid var(--line)}
+.kicker{flex:1 1 200px;max-width:320px;height:fit-content;display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kicker .ring{width:14px;height:14px;border-width:1px}.kicker .ring::after{inset:3px;border-width:1px}
+.body{flex:3 1 420px;max-width:760px}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:28px}
+.rows{margin:0;border-top:1px solid var(--line)}
+.rows div{display:flex;flex-wrap:wrap;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rows dt{flex:1 1 180px;max-width:220px;font-weight:600;font-size:18px}
+.rows dd{flex:3 1 280px;margin:0;color:var(--body)}
+.mail{font-size:clamp(24px,3.4vw,40px);font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;padding-top:40px;padding-bottom:40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer.wrap{padding-top:40px;padding-bottom:40px}
+footer a{color:inherit}
+.sign{display:flex;align-items:flex-start;gap:3px;color:var(--text);font:700 28px/1 'Noto Serif KR','Source Serif 4',serif}
+.sign .ring{width:34px;height:34px;margin:6px 10px 0 0}.sign .ring::after{inset:7px}
+.sign span:last-child{margin-top:.62em}
+@media(max-width:480px){header nav{column-gap:16px}.home{flex-basis:100%}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.mark{order:-1;justify-self:start;width:168px}.kicker{max-width:none;flex-basis:100%}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <nav aria-label="Main">
+    <a class="home" href="https://gonglab.app/"><span class="ring" aria-hidden="true"></span>gonglab</a>
+    <a href="#remi">About Remi</a>
+    <a href="#data">Your data</a>
+    <a href="#contact">Contact</a>
+    <a href="/remi/privacy/">Privacy</a>
+  </nav>
+</header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Remi</h1>
+      <p class="lead">Small talk with AI friends who remember what you tell them. Every friend is an AI character, not a real person.</p>
+      <ul class="tags">
+        <li>For adults 18+</li>
+        <li>Not a dating app</li>
+        <li>Not in app stores yet</li>
+      </ul>
+    </div>
+    <div class="mark">
+      <div class="disc" aria-hidden="true"></div><div class="disc in" aria-hidden="true"></div>
+      <img src="/remi/assets/remi-icon.png" width="360" height="360" alt="Remi app icon">
+    </div>
+  </div>
+
+  <section class="wrap part" id="remi">
+    <div class="kicker"><span class="ring" aria-hidden="true"></span>01 — About Remi</div>
+    <div class="body">
+      <h2>A chat app for everyday small talk.</h2>
+      <p>You choose friends from a cast of AI characters around the world and talk with them by text.</p>
+      <dl class="rows">
+        <div><dt>Their own lives</dt><dd>Each friend has a home town, a job and a daily routine, and lives on their own local time. If they are asleep, you can leave a message and they answer after they wake up.</dd></div>
+        <div><dt>Memory</dt><dd>Friends remember what you tell them. You can start over with a friend, which deletes that chat and makes them forget it.</dd></div>
+        <div><dt>Messages first</dt><dd>A friend may message you first. Notifications are optional.</dd></div>
+        <div><dt>You are in control</dt><dd>Report a message or a friend, or stop talking with them.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap part">
+    <div class="kicker"><span class="ring" aria-hidden="true"></span>02 — Good to know</div>
+    <div class="body">
+      <h2>They are AI, and Remi says so.</h2>
+      <p>Replies are generated by AI and can be wrong. Remi does not connect you with other users.</p>
+      <p>Remi is not therapy, medical advice or an emergency service. If you are in danger or thinking about harming yourself, contact your local emergency number or a crisis line right away.</p>
+    </div>
+  </section>
+
+  <section class="wrap part" id="data">
+    <div class="kicker"><span class="ring" aria-hidden="true"></span>03 — Your data</div>
+    <div class="body">
+      <h2>What Remi does with your account and chats.</h2>
+      <dl class="rows">
+        <div><dt>Signing in</dt><dd>You can sign in with Google, with Apple or with an email code. With Google, Remi receives your account identifier and email address, and uses them to create your account and sign you in.</dd></div>
+        <div><dt>Conversations</dt><dd>Messages are sent to AI service providers to write replies and memories. We do not sell them, use them for advertising or train AI models on them.</dd></div>
+        <div><dt>Export and delete</dt><dd>You can export your conversations and delete your account in the app. <a href="/remi/support/#delete">How to delete your account</a></dd></div>
+      </dl>
+      <p style="margin-top:20px">Read the <a href="/remi/privacy/">Privacy Policy</a> and the <a href="/remi/terms/">Terms of Service</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap part" id="contact">
+    <div class="kicker"><span class="ring" aria-hidden="true"></span>04 — Contact</div>
+    <div class="body">
+      <h2>Questions about Remi?</h2>
+      <p><a class="mail" href="mailto:helloworld@gonglab.app">helloworld@gonglab.app</a></p>
+      <p>Account and data requests: see <a href="/remi/support/">Remi Support</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="sign" aria-label="gonglab logo"><span class="ring" aria-hidden="true"></span><span>空</span><span>'공</span></div>
+  <span>Remi is operated by GONG (gonglab). © 2026 gonglab. · <a href="/remi/privacy/">Privacy Policy</a> · <a href="/remi/terms/">Terms of Service</a> · <a href="/remi/support/">Support</a></span>
+</footer>
+</body>
+</html>
